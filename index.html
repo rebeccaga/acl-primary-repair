@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACL Primary Repair Surgical Techniques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e2e0da; --accent:#2f6fed; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17171a; --card:#222226; --ink:#f2f2f3; --muted:#a0a0a8; --line:#34343a; --accent:#6f9bff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:1000px; margin:0 auto; padding:24px 16px 40px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 18px; font-size:.95rem; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .tab { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:9px 16px;
+         border-radius:999px; cursor:pointer; font-size:.95rem; }
+  .tab[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .layout { display:grid; grid-template-columns:1fr 280px; gap:14px; }
+  @media (max-width:760px) { .layout { grid-template-columns:1fr; } }
+  .stage { position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px;
+           overflow:hidden; aspect-ratio:4/3; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+  .placeholder { position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+                 text-align:center; padding:24px; color:var(--muted); font-size:.95rem; line-height:1.5; }
+  .stage.empty .placeholder { display:flex; }
+  .stage.empty iframe { visibility:hidden; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .panel h2 { font-size:1.05rem; margin:0 0 6px; }
+  .panel p { margin:0 0 14px; color:var(--muted); font-size:.92rem; line-height:1.5; }
+  .panel h3 { font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
+  .labels { list-style:none; margin:0 0 14px; padding:0; }
+  .labels li button { width:100%; text-align:left; border:0; background:none; color:var(--ink); padding:8px 6px;
+                      border-radius:8px; cursor:pointer; font-size:.92rem; display:flex; gap:10px; align-items:center; }
+  .labels li button:hover { background:var(--bg); }
+  .num { width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:.75rem;
+         display:inline-flex; align-items:center; justify-content:center; flex:none; }
+  .labels li.acl .num { background:#f28c28; }
+  .labels li.acl button { font-weight:600; }
+  .parts { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:8px; }
+  .parts h3 { margin:0 0 2px; }
+  .toggle:has(input:disabled) { opacity:.45; cursor:not-allowed; }
+  .toggle { display:flex; align-items:center; gap:8px; font-size:.9rem; cursor:pointer; }
+
+  /* ---- Formal theme: white background, black serif type ---- */
+  :root { --bg:#fff; --card:#fff; --ink:#000; --muted:#444; --line:#d4d4d4; --accent:#000; color-scheme:light; }
+  :root { --font:"Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }  /* change the font in this one place */
+  body { font-family:var(--font); font-size:16px; }
+  button { font-family:inherit; }
+  h1, .panel h2 { font-family:var(--font); font-weight:600; letter-spacing:0; }
+  h1 { font-size:1.9rem; }
+  .panel h2 { font-size:1.45rem; margin-bottom:14px; }
+  .sub { font-style:normal; font-size:1.05rem; color:#222; }
+  .panel h3 { letter-spacing:.14em; }
+  .tab { border-radius:2px; font-size:1rem; letter-spacing:.02em; }
+  .tab[aria-pressed="true"] { background:#000; border-color:#000; color:#fff; }
+  .stage, .panel { border-radius:2px; }
+  .num { background:#5774a4; color:#fff; }  /* ligaments: slate blue */
+  .labels li.acl .num { background:#f28c28; } /* ACL: orange */
+  .labels.torn li.acl .num { background:#d62828; } /* ACL: red on the two tear tabs */
+  .labels li button, .toggle { font-size:1rem; }
+  .labels li button:hover { background:#f2f2f2; }
+  .labels li button.missing { opacity:.45; cursor:not-allowed; }
+  .labels li button.missing:hover { background:none; }
+  .labels li button.active { background:#f2f2f2; font-weight:600; }
+  input[type="checkbox"] { accent-color:#000; }
+
+  /* ---- Flowchart ---- */
+  .chart { width:100%; height:auto; display:block; margin:8px 0 30px; }
+  .chart text { font-family:var(--font); fill:#000;
+                font-size:26px; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+  .chart .box { fill:#cfe2f3; stroke:#5b8fc7; stroke-width:3.4; }
+  .chart .box.white { fill:#fff; stroke:#222; stroke-width:2.6; }
+  .chart .arrow { fill:none; stroke:#000; stroke-width:2.6; marker-end:url(#ah); }
+  .chart .go { cursor:pointer; outline:none; }
+  .chart .go .box { fill:#fbd3a8; stroke:#d9822b; stroke-width:3.4; transition:fill .15s; }
+  .chart .go:hover .box, .chart .go:focus-visible .box { fill:#f7bd80; }
+  .chart .go-blue { cursor:pointer; outline:none; }
+  .chart .go-blue .box { transition:fill .15s; }
+  .chart .go-blue:hover .box, .chart .go-blue:focus-visible .box { fill:#b3d0ea; }
+  #modelView, #surgeryView { scroll-margin-top:12px; }
+  #surgeryView { margin-top:44px; }
+  .blurb { width:100%; margin:0 0 28px; overflow-wrap:break-word; }
+  .blurb h2 { font-family:var(--font); font-size:clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem); font-weight:600; margin:0 0 10px; }
+  .blurb p { margin:0 0 14px; line-height:1.65; color:#111; font-size:clamp(1rem, 0.9rem + 0.45vw, 1.2rem); }
+  #surgBlurb { margin:6px 0 22px; }
+  /* top of the page: a stronger centered title, and the intro in two columns on wide screens */
+  .wrap { padding-top:14px; }
+  .wrap h1 { text-align:left; font-size:clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); line-height:1.15;
+             margin:6px 0 18px; padding-bottom:16px; border-bottom:2px solid #000; }
+  @media (min-width:900px) { .intro { column-count:2; column-gap:44px; } }
+  .credit { margin-top:48px; padding-top:14px; border-top:1px solid var(--line); text-align:center; }
+  .credit p { margin:0; font-size:.8rem; line-height:1.5; color:#666; }
+  .credit p.authors { margin-bottom:8px; font-weight:600; color:#333; }
+  .illus { border:1px solid var(--line); min-height:460px; display:flex; align-items:center; justify-content:center;
+           padding:16px; background:#fff; }
+  .illus.empty { border:2px dashed #b9b9b9; color:#666; font-size:1.05rem; }
+  .illus img { max-width:100%; height:auto; display:block; cursor:zoom-in; }
+  .lightbox { position:fixed; inset:0; z-index:50; background:#fff; overflow:auto; cursor:zoom-out; padding:12px; }
+  .lightbox img { display:block; max-width:none; margin:0 auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ACL Primary Repair Surgical Techniques</h1>
+
+  <section class="blurb intro">
+    <p>ACL injuries are one of the most common knee injuries requiring surgical intervention. Early surgical approaches involved open joint repair of the ligament. The outcomes of these repairs were negative with high failure rates, so orthopedic surgeons switched to the standard of utilizing tendon autografts from the patellar tendon, hamstring tendon, or quad tendon or cadaver allografts. These graft approaches have been the standard of care for some time, but they involve fully removing all native ACL tissue and for autografts, significant surgical trauma is imparted to the graft tendon site. The loss of native tissue leads to a loss of innervation in the ACL, which can have impacts on the patient’s knee proprioception. The donor site surgical trauma can lead to quad and hamstring strength imbalances that lengthen the recovery time and can increase injury risks.</p>
+    <p>In the past decade, new arthroscopic primary repair surgical techniques have been developed that have similar success rates to grafts while preserving the native ACL tissue. When a surgeon plans a primary repair, they have to conduct an evaluation of the ACL tissue quality arthroscopically and make an on-the-spot determination of whether primary repair is indicated and, if so, what surgical technique to use. Our illustrated interactive web page outlines the decision matrix for choosing a primary repair approach based on the arthroscopic evaluation.</p>
+  </section>
+  <p class="sub">Select a tear type (orange) to jump to its 3D model, or a technique (blue) to jump to its illustration.</p>
+  <svg class="chart" viewBox="0 0 1080 680" role="img" aria-label="Flowchart of surgical options for ACL primary repair">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="#000"/>
+      </marker>
+    </defs>
+
+    <!-- arrows from the start box -->
+    <path class="arrow" d="M317 300 L391 90"/>
+    <path class="arrow" d="M317 300 L391 300"/>
+    <path class="arrow" d="M317 300 L391 530"/>
+    <!-- arrows to treatments -->
+    <path class="arrow" d="M677 90 L751 90"/>
+    <path class="arrow" d="M677 300 L751 300"/>
+    <path class="arrow" d="M677 540 L751 562"/>
+
+    <!-- start -->
+    <rect class="box white" x="15" y="210" width="300" height="180"/>
+    <text x="165" y="266">Arthroscopic</text>
+    <text x="165" y="300">Insertion and</text>
+    <text x="165" y="334">Visual Evaluation</text>
+
+    <!-- tear types (links to the 3D models) -->
+    <g class="go" data-go="mid" tabindex="0" role="link" aria-label="Jump to the mid-substance tear 3D model">
+      <rect class="box" x="395" y="30" width="280" height="120"/>
+      <text x="535" y="73">Mid-Substance</text>
+      <text x="535" y="107">Tear</text>
+    </g>
+    <rect class="box white" x="395" y="240" width="280" height="120"/>
+    <text x="535" y="283">Poor Tissue</text>
+    <text x="535" y="317">Quality</text>
+    <g class="go" data-go="avulsion" tabindex="0" role="link" aria-label="Jump to the proximal tear / femoral avulsion 3D model">
+      <rect class="box" x="395" y="470" width="280" height="120"/>
+      <text x="535" y="513">Proximal Tear /</text>
+      <text x="535" y="547">Femoral Avulsion</text>
+    </g>
+
+    <!-- treatments -->
+    <g class="go-blue" data-surg="bear" tabindex="0" role="link" aria-label="Jump to the Miach BEAR technique illustration">
+      <rect class="box" x="755" y="30" width="310" height="120"/>
+      <text x="910" y="73">Miach BEAR</text>
+      <text x="910" y="107">Primary Technique</text>
+    </g>
+
+    <rect class="box white" x="755" y="240" width="310" height="120"/>
+    <text x="910" y="283">Tendon Graft</text>
+    <text x="910" y="317">ACL Reconstruction</text>
+
+    <g class="go-blue" data-surg="tightrope" tabindex="0" role="link" aria-label="Jump to the Tightrope ACL primary repair illustration">
+      <rect class="box" x="755" y="460" width="310" height="200"/>
+      <text x="910" y="492">Tightrope ACL</text>
+      <text x="910" y="526">Primary Repair with</text>
+      <text x="910" y="560">Optional Arthrex</text>
+      <text x="910" y="594">InternalBrace</text>
+      <text x="910" y="628">Augmentation</text>
+    </g>
+  </svg>
+
+  <div id="modelView">
+  <p class="sub">Choose a knee, rotate it, and tap a label to jump to that structure.</p>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="layout">
+    <div class="stage empty" id="stage">
+      <iframe id="viewer" title="Sketchfab 3D knee model" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+      <div class="placeholder">3D viewer goes here.<br>Paste your Sketchfab model UID into <code>MODEL_UID</code> in the script.</div>
+    </div>
+
+    <aside class="panel">
+
+      <ul class="labels" id="labels"></ul>
+      <div class="parts">
+        <label class="toggle"><input type="checkbox" id="patellaBox" checked disabled> Patella, patellar tendon, quadriceps tendon</label>
+      </div>
+    </aside>
+  </div>
+  </div>
+
+  <div id="surgeryView">
+    <p class="sub">Choose a technique to view its surgical illustration.</p>
+    <div class="tabs" id="surgTabs"></div>
+    <div class="blurb" id="surgBlurb"></div>
+    <div class="illus empty" id="illus"></div>
+  </div>
+
+  <footer class="credit">
+    <p class="authors">Authors: Rebecca Gashinsky, Adam Colman, Eva Chandler, Magnus Gehrke, Chase Shatzman</p>
+    <p>This interactive page was coded with the assistance of Claude, working from the authors’ design direction. Claude wrote the HTML, CSS, and JavaScript for the flowchart, the 3D model buttons, and the illustration viewer. All other content, including the 3D model, the surgical illustrations, the written text, and the flowchart, was created and conceived by the authors.</p>
+  </footer>
+</div>
+
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+<script>
+  // ---- EDIT THIS: the one combined Sketchfab model (UID = the code at the end of its URL) ----
+  const MODEL_UID = "686186db4ef742d5a53a629fa1c42484";
+
+  // Groups of objects, by their Blender OBJECT names (the names in the Outliner). A name matches a
+  // base name exactly or with a number on the end: femur, femur.001, femur.002... Case doesn't matter.
+  const GROUPS = {
+    healthyAcl: ["healthy-acl"],
+    tear:       ["tear"],
+    avulsion:   ["femoral-avulsion"],
+    femur:      ["femur"],
+    patella:    ["patella", "patellar-tendon", "quadricep-tendon"],   // the checkbox group
+    junk:       ["cube"]                                                // always hidden
+  };
+
+  // What each tab HIDES. Everything not listed stays visible.
+  const STATES = [
+    { id:"healthy",  tab:"Healthy Knee",       hide:["tear", "avulsion"] },
+    { id:"mid",      tab:"Mid-Substance Tear", hide:["healthyAcl", "avulsion"], torn:true },
+    { id:"avulsion", tab:"Femoral Avulsion",   hide:["healthyAcl", "tear", "femur"], torn:true }
+  ];
+
+  const LABELS = ["ACL", "PCL", "MCL", "LCL"];
+
+  // ---- EDIT THIS: the technique illustrations. Put an image file name/URL in `img` when ready.
+  const SURGERIES = [
+    { id:"bear",      tab:"Miach BEAR Primary Technique",  img:"images/bear-implant-technique.jpg",
+      title:"Primary Repair with BEAR",
+      text:"For full mid substance tears of the ACL with intact tissue on both sides, primary repair can be conducted using the Miach BEAR implant. Mid substance tears are difficult to heal through primary repair because the synovial fluid prevents effective clotting between the torn ends of the ACL. The BEAR implant is a collagen scaffold that is soaked with the patient’s blood and placed between the two torn ends of the midsubstance tear. The clot in the BEAR facilitates early healing and as the ACL heals, the BEAR implant is remodeled into native ACL tissue.",
+      alt:"Four-panel illustration of the BEAR implant procedure: the torn ACL, the implant injected with the patient's own blood and sutured into place, a side view, and the healed ACL replacing the implant." },
+    { id:"tightrope", tab:"Tightrope ACL Primary Repair",  img:"images/tightrope-technique.jpg",
+      title:"Primary Repair with Internal Brace Augmentation",
+      text:"For proximal tears and avulsion fractures at the femoral attachment point of the ACL, primary repair can be completed by affixing the ACL stump to the femoral attachment point to encourage bone-to-ligament or bone-to-bone healing. This primary repair can be tensioned and anchored using the Arthrex tightrope fixation implant. The repair can also be augmented with an Arthrex Internal Brace suture tape that acts as a structural safeguard for the ligament during the early stages of healing.",
+      alt:"Seven-step illustration of ACL primary repair with TightRope and InternalBrace: the injured ACL, port placement, femoral guide, assembling the TightRope construct, tightening, tibial guide, and final fixation." }
+  ];
+  // ---------------------------------------------------------------------------------------
+
+  const iframe = document.getElementById("viewer");
+  const stage = document.getElementById("stage");
+  const tabsEl = document.getElementById("tabs");
+  const labelsEl = document.getElementById("labels");
+  const patellaBox = document.getElementById("patellaBox");
+  const client = (typeof Sketchfab !== "undefined") ? new Sketchfab(iframe) : null;
+  if (!client) {
+    document.querySelector(".placeholder").innerHTML =
+      "The Sketchfab script didn't load.<br>Open this file in a regular browser tab with an internet connection (not an in-app preview).";
+  }
+  let api = null;
+  let current = 0;         // which knee tab is selected
+  let patellaOn = true;    // state of the patella / tendons checkbox
+  let nodeList = [];
+  let annoMap = [];        // panel label index -> annotation index in the Sketchfab model
+
+  // ---------- object groups ----------
+  const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const GROUP_RE = {};
+  Object.keys(GROUPS).forEach(g => {
+    GROUP_RE[g] = new RegExp("^(" + GROUPS[g].map(esc).join("|") + ")([._ -]?\\d+)?$");
+  });
+  const inGroup = (name, g) => GROUP_RE[g].test(name);
+  const isKnown = name => Object.keys(GROUPS).some(g => inGroup(name, g));
+  const isGeometry = t => /geometry/i.test(t || "");
+
+  function loadNodes() {
+    api.getNodeMap((err, nodes) => {
+      if (err) return;
+      const all = Object.values(nodes).map(n => ({ name:(n.name || "").toLowerCase(), id:n.instanceID, type:n.type || "" }));
+      console.log("Objects in this model:", all.map(n => n.name + " (" + n.type + ")")); // handy for checking names
+      // Prefer the object-level nodes (named after the Blender objects). The mesh inside an object can
+      // carry a different, leftover name (Blender's "mesh data" name) that would match by accident.
+      const objs = all.filter(n => !isGeometry(n.type));
+      nodeList = objs.some(n => isKnown(n.name)) ? objs : all;
+      const found = nodeList.some(n => inGroup(n.name, "patella"));
+      patellaBox.disabled = !found;
+      patellaBox.parentElement.title = found ? "" : "No patella or tendon objects found in this model";
+      applyVisibility();
+    });
+  }
+
+  // Shows/hides objects for the selected tab, then applies the patella checkbox on top.
+  function applyVisibility() {
+    if (!api || !nodeList.length) return;
+    const hide = STATES[current].hide.concat("junk");
+    nodeList.forEach(n => {
+      if (!isKnown(n.name)) return;
+      let visible = !hide.some(g => inGroup(n.name, g));
+      if (!patellaOn && inGroup(n.name, "patella")) visible = false;
+      visible ? api.show(n.id) : api.hide(n.id);
+    });
+  }
+
+  patellaBox.addEventListener("change", () => { patellaOn = patellaBox.checked; applyVisibility(); });
+
+  // ---------- label buttons -> annotations ----------
+  const ALIASES = {
+    acl: ["acl", "anterior cruciate"],
+    pcl: ["pcl", "posterior cruciate"],
+    lcl: ["lcl", "lateral collateral", "fibular collateral"],
+    mcl: ["mcl", "medial collateral", "tibial collateral"]
+  };
+  const norm = t => (t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+  function findAnno(label, annos, used) {
+    const keys = ALIASES[norm(label)] || [norm(label)];
+    let i = annos.findIndex((a, k) => !used.has(k) && keys.includes(norm(a.name)));
+    if (i < 0) i = annos.findIndex((a, k) => !used.has(k) &&
+      keys.some(key => (" " + norm(a.name) + " ").includes(" " + key + " ")));
+    return i;
+  }
+
+  function linkLabels() {
+    api.getAnnotationList((err, annos) => {
+      if (err || !annos) return;
+      const used = new Set();
+      annoMap = LABELS.map(t => { const i = findAnno(t, annos, used); if (i >= 0) used.add(i); return i; });
+      // No names matched at all: fall back to the annotation order in Sketchfab.
+      if (annoMap.every(i => i < 0)) annoMap = LABELS.map((_, idx) => idx < annos.length ? idx : -1);
+      [...labelsEl.querySelectorAll("button")].forEach((b, idx) => {
+        const ok = annoMap[idx] >= 0;
+        b.classList.toggle("missing", !ok);
+        b.title = ok ? "" : "No matching label in this model";
+      });
+    });
+  }
+
+  function setActive(annoIdx) {
+    [...labelsEl.querySelectorAll("button")].forEach((b, idx) =>
+      b.classList.toggle("active", annoMap[idx] === annoIdx && annoIdx >= 0));
+  }
+
+  LABELS.forEach((text, idx) => {
+    const li = document.createElement("li");
+    if (/^acl$|anterior cruciate/.test(norm(text))) li.className = "acl";
+    const b = document.createElement("button");
+    b.innerHTML = '<span class="num">' + (idx + 1) + "</span>";
+    b.append(text);
+    b.addEventListener("click", () => {
+      const a = annoMap[idx];
+      if (!api || a == null || a < 0) return;
+      api.gotoAnnotation(a);
+      setActive(a);
+    });
+    li.appendChild(b);
+    labelsEl.appendChild(li);
+  });
+
+  // ---------- load the model once ----------
+  function initViewer() {
+    if (!client || !MODEL_UID) { stage.classList.add("empty"); return; }
+    stage.classList.remove("empty");
+    client.init(MODEL_UID, {
+      success(a) {
+        a.start();
+        a.addEventListener("viewerready", () => {
+          api = a; // only usable once the viewer is ready
+          loadNodes();
+          linkLabels();
+          api.showAnnotations();
+        });
+        // Clicking a label on the model highlights it in the list too.
+        a.addEventListener("annotationSelect", idx => setActive(idx));
+      },
+      error() { stage.classList.add("empty"); },
+      ui_infos: 0, ui_stop: 0, ui_watermark: 0,
+      annotations_visible: 1, autostart: 1, preload: 1
+    });
+  }
+
+  // ---------- knee tabs (they only show/hide parts of the same model) ----------
+  const modelView = document.getElementById("modelView");
+
+  function select(i, scroll) {
+    current = i;
+    [...tabsEl.children].forEach((t, k) => t.setAttribute("aria-pressed", k === i));
+    labelsEl.classList.toggle("torn", !!STATES[i].torn);   // ACL bubble turns red on the tear tabs
+    applyVisibility();
+    if (scroll) modelView.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  STATES.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.textContent = s.tab;
+    b.addEventListener("click", () => select(i, false));
+    tabsEl.appendChild(b);
+  });
+
+  // ---------- surgery illustration tabs ----------
+  const surgTabs = document.getElementById("surgTabs");
+  const surgeryView = document.getElementById("surgeryView");
+  const illus = document.getElementById("illus");
+
+  // Click an illustration to see it at full size (scroll to pan, click or press Esc to close).
+  function openLightbox(s) {
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    const big = new Image();
+    big.src = s.img;
+    big.alt = s.alt || s.tab;
+    box.appendChild(big);
+    const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = e => { if (e.key === "Escape") close(); };
+    box.addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(box);
+  }
+
+  function selectSurgery(i, scroll) {
+    const s = SURGERIES[i];
+    [...surgTabs.children].forEach((t, k) => t.setAttribute("aria-pressed", k === i));
+    const blurb = document.getElementById("surgBlurb");
+    blurb.innerHTML = "";
+    const h = document.createElement("h2"); h.textContent = s.title;
+    const para = document.createElement("p"); para.textContent = s.text;
+    blurb.append(h, para);
+    illus.innerHTML = "";
+    if (s.img) {
+      const im = new Image();
+      im.src = s.img;
+      im.alt = s.alt || (s.tab + " illustration");
+      im.title = "Click to enlarge";
+      im.addEventListener("click", () => openLightbox(s));
+      illus.appendChild(im);
+      illus.classList.remove("empty");
+    } else {
+      illus.classList.add("empty");
+      illus.textContent = "Illustration coming soon.";
+    }
+    if (scroll) surgeryView.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  SURGERIES.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.textContent = s.tab;
+    b.addEventListener("click", () => selectSurgery(i, false));
+    surgTabs.appendChild(b);
+  });
+
+  // ---------- flowchart boxes ----------
+  document.querySelectorAll(".chart [data-go], .chart [data-surg]").forEach(g => {
+    const go = () => {
+      if (g.dataset.go) select(STATES.findIndex(s => s.id === g.dataset.go), true);
+      else selectSurgery(SURGERIES.findIndex(s => s.id === g.dataset.surg), true);
+    };
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  });
+
+  initViewer();
+  select(0, false);          // start on the healthy knee
+  selectSurgery(0, false);
+</script>
+</body>
+</html>
